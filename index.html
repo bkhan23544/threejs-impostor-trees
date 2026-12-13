@@ -1,6 +1,6 @@
 <!doctype html>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Canopy | WebGPU tree lab</title>
 <style>
 body {
@@ -68,22 +68,87 @@ output {
   line-height: 1.6;
 }
 nav {
+  position: fixed;
+  top: calc(20px + env(safe-area-inset-top));
+  right: calc(20px + env(safe-area-inset-right));
   display: flex;
   gap: 8px;
-  margin-top: 14px;
 }
 nav a {
-  flex: 1;
+  background: #10261ef0;
   border: 1px solid #c7ef9a;
-  border-radius: 7px;
-  padding: 7px;
+  border-radius: 20px;
+  padding: 8px 16px;
   color: #c7ef9a;
-  text-align: center;
   text-decoration: none;
+}
+#toggle {
+  display: none;
+}
+/* Phones: a collapsible sheet at the bottom, so the forest stays visible. */
+@media (max-width: 600px), (max-height: 500px) and (pointer: coarse) {
+  nav {
+    top: calc(10px + env(safe-area-inset-top));
+    right: calc(10px + env(safe-area-inset-right));
+  }
+  aside {
+    top: auto;
+    left: 8px;
+    right: 8px;
+    bottom: calc(8px + env(safe-area-inset-bottom));
+    width: auto;
+    max-height: 46dvh;
+    padding: 12px 14px;
+  }
+  #toggle {
+    display: block;
+    float: right;
+    padding: 6px 12px;
+  }
+  h2 {
+    font-size: 17px;
+    margin: 4px 0 8px;
+  }
+  label {
+    margin: 6px 0;
+    min-height: 32px;
+  }
+  input {
+    width: 45%;
+  }
+  output {
+    margin: 8px 0;
+    font-size: 11px;
+    line-height: 1.45;
+    max-height: 4.4em;
+  }
+  aside > button:not(#toggle) {
+    width: calc(50% - 3px);
+    min-height: 36px;
+    margin-bottom: 4px;
+  }
+  aside.min > :not(small, h2, #toggle) {
+    display: none;
+  }
+  aside.min h2 {
+    margin-bottom: 0;
+  }
+}
+@media (max-height: 500px) and (pointer: coarse) {
+  aside {
+    right: auto;
+    width: 280px;
+    max-height: calc(100dvh - 16px);
+  }
 }
 </style>
 <canvas></canvas>
+<nav>
+<a href="https://github.com/bkhan23544/threejs-impostor-trees" target="_blank" rel="noopener">Code</a>
+<a href="https://mbilalkhan.techredux.co/" target="_blank" rel="noopener">About me</a>
+</nav>
 <aside>
+<button id="toggle" onclick="this.textContent=this.parentElement.classList.toggle('min')?'Show':'Hide'">Hide</button>
 <small>CANOPY / WEBGPU</small>
 <h2>Octahedral trees</h2>
 <label>Rendering<select id="mode"><option>Impostor</option><option selected>Hybrid</option><option>GLB reference</option><option>Base only</option></select></label>
@@ -93,10 +158,6 @@ nav a {
 <label>Sun angle<input id="sun" type="range" min="-180" max="180" value="-60"></label>
 <output id="status">Opening WebGPU…</output>
 <button id="reset">Tree</button> <button id="vista">Hills</button> <button id="spin">Auto orbit</button> <button id="wide">Overview</button>
-<nav>
-<a href="https://github.com/bkhan23544/threejs-impostor-trees" target="_blank" rel="noopener">Code</a>
-<a href="https://mbilalkhan.techredux.co/" target="_blank" rel="noopener">About me</a>
-</nav>
 </aside>
 <script>
 const fail = e => {
