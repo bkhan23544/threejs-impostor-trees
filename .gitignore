@@ -1,0 +1,5 @@
+.DS_Store
+__pycache__/
+*.pyc
+# Offline single-file build (about 11 MB). Regenerate with: python3 build.py
+Trees-WebGPU.html

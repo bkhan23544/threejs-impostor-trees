@@ -1,0 +1,116 @@
+<!doctype html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Canopy | WebGPU tree lab</title>
+<style>
+body {
+  margin: 0;
+  color: #f2f6ef;
+  background: #15241f;
+  font: 14px system-ui;
+}
+canvas {
+  display: block;
+  width: 100vw;
+  height: 100dvh;
+}
+aside {
+  position: fixed;
+  max-height: calc(100dvh - 80px);
+  overflow-y: auto;
+  top: 20px;
+  left: 20px;
+  background: #10261ef0;
+  padding: 19px;
+  border-radius: 16px;
+  width: min(277px, 74vw);
+  box-shadow: 0 8px 40px #10261e22;
+}
+small, output {
+  color: #c7ef9a;
+  font: 12px monospace;
+}
+h2 {
+  margin: 5px 0 18px;
+  font-weight: 550;
+}
+label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 9px 0;
+}
+select,button {
+  border: 1px solid #ffffff33;
+  border-radius: 7px;
+  background: #2c4239;
+  padding: 6px;
+  color: white;
+}
+input {
+  accent-color: #c7ef9a;
+  width: 126px;
+}
+strong {
+  font: 12px monospace;
+  color: #c7ef9a;
+}
+label:has(input:disabled) {
+  opacity: 0.48;
+}
+output {
+  display: block;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  max-height: 40vh;
+  overflow: auto;
+  margin: 16px 0;
+  line-height: 1.6;
+}
+footer {
+  position: fixed;
+  bottom: 18px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #10261ed9;
+  padding: 9px 16px;
+  border-radius: 20px;
+  white-space: nowrap;
+  pointer-events: none;
+}
+</style>
+<canvas></canvas>
+<aside>
+<small>CANOPY / WEBGPU</small>
+<h2>Octahedral trees</h2>
+<label>Rendering<select id="mode"><option>Impostor</option><option selected>Hybrid</option><option>GLB reference</option><option>Base only</option></select></label>
+<label>Impostors from <strong id="meters">45 m</strong><input id="distance" aria-label="Hybrid impostor distance in meters" type="range" min="0" max="150" step="1" value="45"></label>
+<label>Close views<select id="density"><option value="12">12 × 12</option><option value="23">23 × 23</option><option value="45" selected>45 × 45</option><option value="89">89 × 89</option></select></label>
+<label>Trees<select id="count"><option>1</option><option selected>1000</option><option>100000</option><option>1000000</option></select></label>
+<label>Sun angle<input id="sun" type="range" min="-180" max="180" value="-60"></label>
+<output id="status">Opening WebGPU…</output>
+<button id="reset">Tree</button> <button id="vista">Hills</button> <button id="spin">Auto orbit</button> <button id="wide">Overview</button>
+</aside>
+<footer>Drag to orbit · Scroll to zoom · H to hide</footer>
+<script id="shader" type="text/plain">/*WGSL*/</script>
+<script>
+const fail = e => {
+  window.failed = true
+  document.querySelector('output').textContent = String(e.message || e)
+  console.error(e)
+}
+window.onerror = msg => fail(msg)
+window.onunhandledrejection = e => fail(e.reason)
+window.model = '/*MODEL*/'
+window.ao = /*AO*/
+const sources = /*MODULES*/
+const imports = {}
+for(const [key,source] of Object.entries(sources)){
+  imports[key] = URL.createObjectURL(new Blob([source], {type:'text/javascript'}))
+}
+const map = document.createElement('script')
+map.type = 'importmap'
+map.textContent = JSON.stringify({imports})
+document.head.append(map)
+import('app').catch(fail)
+</script>
