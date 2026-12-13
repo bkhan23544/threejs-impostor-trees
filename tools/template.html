@@ -75,8 +75,14 @@ footer {
   background: #10261ed9;
   padding: 9px 16px;
   border-radius: 20px;
-  white-space: nowrap;
+  width: max-content;
+  max-width: 90vw;
+  text-align: center;
   pointer-events: none;
+}
+footer a {
+  color: #c7ef9a;
+  pointer-events: auto;
 }
 </style>
 <canvas></canvas>
@@ -91,7 +97,7 @@ footer {
 <output id="status">Opening WebGPU…</output>
 <button id="reset">Tree</button> <button id="vista">Hills</button> <button id="spin">Auto orbit</button> <button id="wide">Overview</button>
 </aside>
-<footer>Drag to orbit · Scroll to zoom · H to hide</footer>
+<footer>Drag to orbit · Scroll to zoom · H to hide · Tree: <a href="https://sketchfab.com/3d-models/realistic-tree-d989c0f801d847b9a74992ec4ddcfdfc">"Realistic Tree" by Daniel</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></footer>
 <script id="shader" type="text/plain">/*WGSL*/</script>
 <script>
 const fail = e => {
